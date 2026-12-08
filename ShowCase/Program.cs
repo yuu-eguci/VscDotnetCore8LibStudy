@@ -1,8 +1,8 @@
 ﻿using UtilityLibraries;
 
-class Program
+static class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
         // row 変数を使って、コンソール ウィンドウに書き込まれるデータの行数のカウントを維持します。
         // これが 25 以上になると、コードによってコンソール ウィンドウがクリアされ、
@@ -29,12 +29,15 @@ class Program
         // Declare a ResetConsole local method
         void ResetConsole()
         {
-            if (row > 0)
+            // 標準入力がパイプとかでリダイレクトされてると ReadKey できないので、一時停止はしない。
+            if (row > 0 && !Console.IsInputRedirected)
             {
                 Console.WriteLine("Press any key to continue...");
                 Console.ReadKey();
             }
-            Console.Clear();
+            // Windows だと stdout がリダイレクトされてると Clear が例外を投げるので、そのときはクリアしない。
+            if (!Console.IsOutputRedirected)
+                Console.Clear();
             Console.WriteLine($"{Environment.NewLine}Press <Enter> only to exit; otherwise, enter a string and press <Enter>:{Environment.NewLine}");
             row = 3;
         }
